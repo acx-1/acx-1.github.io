@@ -103,7 +103,7 @@
 <meta property="og:image" content="https://www.acxer.cn/images/struts2/%E8%BD%AC%E6%8D%A2%E5%99%A8%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.png">
 <meta property="og:image" content="https://www.acxer.cn/images/struts2/%E6%8B%A6%E6%88%AA%E5%99%A8%E6%A0%88%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.png">
 <meta property="article:published_time" content="2018-07-23T08:46:18.000Z">
-<meta property="article:modified_time" content="2024-12-23T09:07:34.664Z">
+<meta property="article:modified_time" content="2025-11-27T08:55:12.734Z">
 <meta property="article:author" content="Acxer">
 <meta property="article:tag" content="Struts2，ssh">
 <meta name="twitter:card" content="summary">
@@ -355,12 +355,34 @@
 
            
             <span class="post-updated">&nbsp; | &nbsp; 更新于 
-               <time itemprop="dateUpdated" datetime="2024-12-23T17:07:34+08:00" content="2024-12-23">
-                 2024-12-23 
+               <time itemprop="dateUpdated" datetime="2025-11-27T16:55:12+08:00" content="2025-11-27">
+                 2025-11-27 
                </time> 
             </span> 
           
 
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index">
+                    <span itemprop="name">学习笔记</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
           
 
           
@@ -547,7 +569,7 @@ clazz.newInstance();
 </ul>
 <h2 id="访问Servlet-api"><a href="#访问Servlet-api" class="headerlink" title="访问Servlet api"></a>访问Servlet api</h2><h3 id="完全解耦，但只能操作作用域"><a href="#完全解耦，但只能操作作用域" class="headerlink" title="完全解耦，但只能操作作用域"></a>完全解耦，但只能操作作用域</h3><ul>
 <li>不使用曾经学习过的servlet知识，可以去操作三个作用域</li>
-<li>ActionContext 工具类，action上下文对象<br>  获得实例：ActionContext.getContext()<br>  -api:<br>&emsp;&emsp;ac.put(key,value) , 相当于操作request作用域。request.setAttribute(“key”,value)<br>&emsp;&emsp;ac.getSession().put(key,value) ，相当于操作session作用域。session.setAttribute(“key”,value)<br>&emsp;&emsp;ac.getApplication().put(key,value) ，相当于操作application作用域。servletContext.setAtt…</li>
+<li>ActionContext 工具类，action上下文对象<br>  获得实例：ActionContext.getContext()<br>  -api:<br>  &emsp;&emsp;ac.put(key,value) , 相当于操作request作用域。request.setAttribute(“key”,value)<br>  &emsp;&emsp;ac.getSession().put(key,value) ，相当于操作session作用域。session.setAttribute(“key”,value)<br>  &emsp;&emsp;ac.getApplication().put(key,value) ，相当于操作application作用域。servletContext.setAtt…</li>
 </ul>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">   <span class="meta">@Override</span></span><br><span class="line"><span class="keyword">public</span> String <span class="title function_">execute</span><span class="params">()</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">	<span class="comment">//1 request作用域</span></span><br><span class="line">	ActionContext.getContext().put(<span class="string">&quot;ds&quot;</span>, <span class="string">&quot;屌丝_request&quot;</span>);</span><br><span class="line">	<span class="comment">//2 session作用域</span></span><br><span class="line">	ActionContext.getContext().getSession().put(<span class="string">&quot;ds&quot;</span>, <span class="string">&quot;屌丝_session&quot;</span>);</span><br><span class="line">	<span class="comment">//3 application作用域</span></span><br><span class="line">	ActionContext.getContext().getApplication().put(<span class="string">&quot;ds&quot;</span>, <span class="string">&quot;屌丝——application&quot;</span>);	</span><br><span class="line">	<span class="keyword">return</span> SUCCESS;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -625,7 +647,7 @@ clazz.newInstance();
 </ol>
 <p><strong>注意：</strong>先执行“单个方法”校验，再执行“所有方法”校验</p>
 <ul>
-<li>提供错误提示，阻止目标方法的执行<br>  –<code>this.addFieldError(&quot;&quot;, &quot;&quot;) </code>给指定的字段设置提示信息,<code>&lt;s:fielderror&gt;</code>jsp显示错误<br>–	<code>this.addActionMessage(aMessage)</code> action提示提示信息,<code>&lt;s:actionmessage/&gt;</code>jsp显示错误<br>  –<code>this.addActionError(anErrorMessage) </code>action错误,	<code>&lt;s:actionerror/&gt;</code>jsp显示错误</li>
+<li>提供错误提示，阻止目标方法的执行<br>  –<code>this.addFieldError(&quot;&quot;, &quot;&quot;) </code>给指定的字段设置提示信息,<code>&lt;s:fielderror&gt;</code>jsp显示错误<br>  –	<code>this.addActionMessage(aMessage)</code> action提示提示信息,<code>&lt;s:actionmessage/&gt;</code>jsp显示错误<br>  –<code>this.addActionError(anErrorMessage) </code>action错误,	<code>&lt;s:actionerror/&gt;</code>jsp显示错误</li>
 </ul>
 <h4 id="xml校验"><a href="#xml校验" class="headerlink" title="xml校验"></a>xml校验</h4><ul>
 <li>单个方法校验<br>  –位置：action类同包<br>  –名称：actionClass-actionName-validation.xml<br>    &emsp;&emsp;actionClass ：表示action类名<br>    &emsp;&emsp;actionName：表示action访问名称，及<action name="..."><br>    &emsp;&emsp;validation.xml ：固定后缀<br>  –内容：xml必须提供约束（DTD、schema[命名空间]）<br>  &emsp;&emsp;dtd文件位置：xwork-core-2.3.15.3.jar!&#x2F;xwork-validator-1.0.3.dtd<br>  &emsp;&emsp;dtd文件内容：</li>
@@ -884,7 +906,7 @@ clazz.newInstance();
               
               <div class="site-state-item site-state-categories">
                 <a href="/categories/index.html">
-                  <span class="site-state-item-count">1</span>
+                  <span class="site-state-item-count">4</span>
                   <span class="site-state-item-name">分类</span>
                 </a>
               </div>
@@ -972,7 +994,7 @@ clazz.newInstance();
 
     <footer id="footer" class="footer">
       <div class="footer-inner">
-        <div class="copyright">&copy; 2018 &mdash; <span itemprop="copyrightYear">2024</span>
+        <div class="copyright">&copy; 2018 &mdash; <span itemprop="copyrightYear">2025</span>
   <span class="with-love">
     <i class="fa fa-user"></i>
   </span>
@@ -1187,7 +1209,7 @@ clazz.newInstance();
         appId: 's6muKVxXUCdtQQP2ceW51sAG-gzGzoHsz',
         appKey: 'Qi3dUay0mF0hE6WkmVNtAjKL',
         placeholder: 'Just go go',
-        avatar:'mm',
+        avatar:'mp',
         guest_info:guest,
         pageSize:'10' || 10,
     });
